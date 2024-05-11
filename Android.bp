@@ -30,7 +30,6 @@ rust_library {
         "by_ref_proposal",
         "custom_proposal",
         "fast_serialize",
-        "hex",
         "out_of_order",
         "prior_epoch",
         "private_message",
@@ -40,9 +39,14 @@ rust_library {
         "std",
         "tree_index",
     ],
+    cfgs: [
+        "mls_build_async",
+        "mls_build_async",
+    ],
     rustlibs: [
         "libcfg_if",
         "libdebug_tree",
+        "libfutures",
         "libhex",
         "libitertools",
         "libmls_rs_codec",
@@ -52,7 +56,10 @@ rust_library {
         "libthiserror",
         "libzeroize",
     ],
-    proc_macros: ["libmaybe_async"],
+    proc_macros: [
+        "libasync_trait",
+        "libmaybe_async",
+    ],
     apex_available: [
         "//apex_available:platform",
         "//apex_available:anyapex",
