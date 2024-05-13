@@ -39,10 +39,7 @@ rust_library {
         "std",
         "tree_index",
     ],
-    cfgs: [
-        "mls_build_async",
-        "mls_build_async",
-    ],
+    cfgs: ["mls_build_async"],
     rustlibs: [
         "libcfg_if",
         "libdebug_tree",
