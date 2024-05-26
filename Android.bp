@@ -24,13 +24,12 @@ rust_library {
     crate_name: "mls_rs",
     cargo_env_compat: true,
     cargo_pkg_version: "0.39.1",
-    srcs: ["src/lib.rs"],
+    crate_root: "src/lib.rs",
     edition: "2021",
     features: [
         "by_ref_proposal",
         "custom_proposal",
         "fast_serialize",
-        "hex",
         "out_of_order",
         "prior_epoch",
         "private_message",
@@ -40,9 +39,11 @@ rust_library {
         "std",
         "tree_index",
     ],
+    cfgs: ["mls_build_async"],
     rustlibs: [
         "libcfg_if",
         "libdebug_tree",
+        "libfutures",
         "libhex",
         "libitertools",
         "libmls_rs_codec",
@@ -52,7 +53,10 @@ rust_library {
         "libthiserror",
         "libzeroize",
     ],
-    proc_macros: ["libmaybe_async"],
+    proc_macros: [
+        "libasync_trait",
+        "libmaybe_async",
+    ],
     apex_available: [
         "//apex_available:platform",
         "//apex_available:anyapex",
